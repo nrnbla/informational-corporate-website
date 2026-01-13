@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floral Information Center - Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">🌸 Floral Info Center</div>
+<nav>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<ul id="nav-links">
+<li><a href="index.html">Home</a></li>
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Flowers ▼</a>
+<ul class="dropdown-content">
+<li><a href="flowertypes.html">Flower Types</a></li>
+<li><a href="gardeningtips.html">Gardening Tips</a></li>
+<li><a href="plantcareguides.html">Guides</a></li>
+</ul>
+</li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="events.html">Events</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="registration.html">Registration</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+</nav>
+</header>
+
+ <div id="side-menu">
+        <span class="closebtn" id="close-btn">&times;</span>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="javascript:void(0)" class="mobile-dropdown-btn">Flowers ▼</a>
+                <ul class="mobile-dropdown">
+                   <li><a href="flowertypes.html">Flower Types</a></li>
+                   <li><a href="gardeningtips.html">Gardening Tips</a></li>
+                   <li><a href="plantcareguides.html">Guides</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+
+
+<main>
+<section class="hero">
+<h1>Contact Us</h1>
+<p>We would love to hear from you! Send us your feedback or inquiries.</p>
+</section>
+
+<section class="contact-section">
+  <h2>Fill in the form below</h2>
+<br>
+  <div class="contact-card">
+    <form action="https://formspree.io/f/xqaryqyw" method="POST">
+      <input type="hidden" name="_subject" value="New message from website">
+      <input type="hidden" name="_next" value="contact.html#sent">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="_replyto" placeholder="Email Address" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p class="note">Your message will be sent to my email (via Formspree).</p>
+
+    <div id="sent" role="status" aria-live="polite">
+      ✅ Thank you! Your message has been sent successfully.
+    </div>
+  </div>
+</section>
+
+<section class="contact-info">
+  <h2>Get in Touch</h2>
+
+  <div class="contact-box">
+    <h3>Follow us on Social Media</h3>
+    <p>
+      <a href="https://www.facebook.com/profile.php?id=61585415202232" target="_blank">Facebook</a> |
+      <a href="https://www.instagram.com/floralinfocentre?igsh=M3dwMXllM2N1ZHU5" target="_blank">Instagram</a> |
+      <a href="https://www.tiktok.com/@gadisbungamy?_r=1&_t=ZS-92Vx0Qc3lqv" target="_blank">TikTok</a>
+    </p>
+  </div>
+
+  <div class="contact-box">
+    <h3>Location</h3>
+    <p><a href="https://maps.app.goo.gl/5KYbC1gfk4JbKvAC8" target="_blank">Floral Information Center<br>UiTM Cawangan Kedah, Malaysia</a></p>
+  </div>
+
+  <div class="contact-box">
+    <h3>Phone</h3>
+    <p>+04 1234 56</p>
+  </div>
+
+  <div class="contact-box">
+    <h3>Email</h3>
+    <p>info@floralinfocenter.my</p>
+  </div>
+</section>
+</main>
+
+<footer>
+ <p>© 2026 Floral Information Center | Recommended browser: Chrome | Recommended Resolution: 1366 × 768 and above | Last update: 9 Jan 2026</p>
+        <div class="social">
+          <a href="https://www.instagram.com/floralinfocentre?igsh=M3dwMXllM2N1ZHU5" target="_blank">
+            <img src="instagram.jpeg" alt="Instagram" title="Follow us on Instagram">
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61585415202232" target="_blank">
+            <img src="facebook.jpeg" alt="Facebook" title="Follow us on Facebook">
+          </a>
+
+          <a href="https://www.tiktok.com/@gadisbungamy?_r=1&_t=ZS-92Vx0Qc3lqv" target="_blank">
+            <img src="tiktok.jpeg" alt="TikTok" title="Follow us on TikTok">
+          </a>
+        </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

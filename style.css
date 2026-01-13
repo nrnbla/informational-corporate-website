@@ -1,0 +1,928 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Body & Theme */
+body {
+  background-color: #f0fdf4;
+  color: #064e3b;
+  line-height: 1.6;
+}
+
+/* Header & Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #10b981;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 8px 12px;
+}
+
+nav ul li a:hover {
+  background-color: #059669;
+  border-radius: 4px;
+}
+
+/* Main content */
+main {
+  margin: 0; 
+}
+
+.hero {
+  width: 100%;
+  min-height: 80vh; /* pastikan hero ambil 80% tinggi skrin */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center vertical */
+  align-items: center;     /* center horizontal */
+  text-align: center;
+  padding: 0 20px;        /* kiri-kanan 20px */
+  background-color: #ADEBB3;
+}
+
+/* Font responsive */
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 20px 0 0 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Phone */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+}
+
+/* Dropdown desktop */
+nav ul li.dropdown {
+  position: relative;
+}
+
+nav ul li .dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #10b981;
+  min-width: 150px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+nav ul li .dropdown-content li a {
+  display: block;
+}
+
+nav ul li.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: white;
+}
+
+/* Slide-in menu mobile */
+#side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: #10b981;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+#side-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+#side-menu ul li {
+  padding: 12px 20px;
+}
+
+#side-menu ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+#side-menu .closebtn {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+#side-menu.active {
+  pointer-events: auto;
+}
+
+/* Dropdown inside mobile slide-in menu */
+#side-menu li .mobile-dropdown {
+  display: none;
+  flex-direction: column;
+  padding-left: 15px;
+}
+
+#side-menu li.active .mobile-dropdown {
+  display: flex;
+}
+
+/* Footer */
+footer {
+  background-color: #065f46;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  nav ul {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .hero-slider {
+    height: 250px;
+  }
+}
+
+/* Tablet */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  nav ul {
+    display: none; /* hide normal menu on tablet */
+  }
+  .hamburger {
+    display: block;
+  }
+  .hero-slider {
+    height: 350px; /* adjust slider height for tablet */
+  }
+}
+
+/* Desktop medium (hide normal menu) */
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  nav ul {
+    display: none; /* hide normal menu */
+  }
+  .hamburger {
+    display: block; /* show hamburger icon */
+  }
+}
+
+/* Slider container */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 600px;             
+  margin: 0px;
+  overflow: hidden;
+  border-radius: 0px;
+}
+
+/* Slides */
+.slide {
+  display: none;
+  position: relative;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         
+  display: block;
+  border-radius: 0px;
+}
+
+/* Caption text */
+.caption {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  color: white;
+  font-size: 1.2rem;
+  background-color: rgba(0,0,0,0.4);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Fade animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 3s;
+}
+
+@keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 40px 20px;
+  gap: 20px;
+}
+
+.feature {
+  background-color: #d1fae5; /* light green background */
+  border: 2px solid #10b981; /* green border */
+  border-radius: 10px;
+  padding: 20px;
+  flex: 1 1 250px; /* responsive: min 250px per card */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center content */
+  text-align: center;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+.feature h2 {
+  color: #064e3b;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.feature p {
+  color: #065f46;
+  font-size: 1rem;
+}
+
+/* Video & Audio Styling */
+.feature video {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  border-radius: 10px;
+  border: 2px solid #10b981;
+  margin-bottom: 10px;
+}
+
+.audio-container {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* center audio control */
+  margin-bottom: 10px;
+}
+
+.audio-container audio {
+  width: 80%; /* audio control size */
+  max-width: 300px;
+}
+
+/* Responsive for small screens */
+@media (max-width: 500px) {
+  .feature video {
+    max-height: 250px;
+  }
+
+  .audio-container audio {
+    width: 90%;
+  }
+}
+
+/* FAQ Section */
+.faq-section {
+  max-width: 900px;
+  margin: 120px auto 40px;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.faq-section h1 {
+  text-align: center;
+  color: #064e3b;
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+}
+
+.faq-item {
+  background-color: #d1fae5; /* light green */
+  border-left: 6px solid #10b981; /* green accent */
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.faq-item h3 {
+  color: #064e3b;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.faq-item p {
+  color: #065f46;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.faq-item a {
+  color: #10b981;
+  text-decoration: none;
+}
+
+.faq-item a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .faq-section {
+    margin: 100px 15px 20px;
+  }
+  .faq-item h3 {
+    font-size: 1.1rem;
+  }
+  .faq-item p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Social Media Link */
+.social {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;      
+  object-fit: cover; 
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.social img:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+/* Registration Form */
+.registration-section {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.registration-section h2 {
+  font-size: 25;
+  color: #2f855a; /* hijau */
+  margin-bottom: 10px;
+}
+
+.registration-section p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.registration-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.registration-card input,
+.registration-card select {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.registration-card input:focus,
+.registration-card select:focus {
+  outline: none;
+  border-color: #2f855a;
+}
+
+.registration-card button {
+  width: 100%;
+  background: #2f855a;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.registration-card button:hover {
+  background: #276749;
+}
+
+.note {
+  font-size: 0.85rem;
+  margin-top: 12px;
+  color: #666;
+}
+
+#sent {
+  display: none;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #d4edda;
+  color: #155724;
+  font-weight: 600;
+}
+
+#sent:target {
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .registration-card {
+    padding: 20px;
+  }
+}
+
+/* Contact Us Form */
+.contact-section {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 25;
+  color: #2f855a; /* hijau */
+  margin-bottom: 10px;
+}
+
+.contact-section p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.contact-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.contact-card input,
+.contact-card textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  font-family: Arial, sans-serif;
+}
+
+.contact-card textarea {
+  resize: none;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  border-color: #2f855a;
+}
+
+.contact-card button {
+  width: 100%;
+  background: #2f855a;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.contact-card button:hover {
+  background: #276749;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 12px;
+}
+
+#sent {
+  display: none;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #d4edda;
+  color: #155724;
+  font-weight: 600;
+}
+
+#sent:target {
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .contact-card {
+    padding: 20px;
+  }
+}
+
+/* Organizational Chart */
+  .org-section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .org-section h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+/* Carta Organisasi */
+.org-chart {
+  margin-bottom: 70px;
+  text-align: center;
+}
+
+.org-box {
+  background: #adf7b6; /* hijau lembut */
+  padding: 25px 35px;  /* besarkan padding */
+  border-radius: 12px;
+  font-weight: 500;
+  display: inline-block;
+  min-width: 280px;   /* besarkan kotak */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.org-box.top {
+  background: #adf7b6; 
+  margin-bottom: 40px;
+}
+
+/* Gambar dalam org-box */
+.org-img {
+  width: 120px;     /* besarkan gambar */
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.org-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 768px) {
+  .org-box {
+    min-width: 200px;
+    padding: 15px 20px;
+  }
+
+  .org-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .org-row {
+    gap: 15px;
+  }
+}
+
+/* Content Flower Types */
+.flower-types {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.flower-types p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #f0fdf4; /* light green */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+thead {
+  background-color: #2f855a; /* dark green */
+  color: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+  background-color: #d1fae5; /* light hover green */
+}
+
+@media(max-width:768px){
+  th, td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Content Gallery */
+.gallery-section {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* Grid 3 sebaris */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Kotak hijau */
+.gallery-item {
+  background: #d1fae5;
+  border: 2px solid #10b981;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+}
+
+/* Gambar ikut kotak */
+.gallery-item img {
+  width: 100%;
+  height: 220px;          /* SAIZ SAMA */
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #10b981;
+  margin-bottom: 10px;
+}
+
+/* Caption */
+.gallery-item p {
+  margin: 0;
+  font-weight: 600;
+  color: #065f46;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Events Content */
+.upcoming-events {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.upcoming-events p {
+  font-size: 1rem;
+  color: #065f46;
+  margin-bottom: 40px;
+}
+
+.events-grid {
+  display: grid;
+  padding: 50px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  background-color: #d1fae5;
+  border: 2px solid #10b981;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+.event-card h3 {
+  color: #064e3b;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.event-card p {
+  color: #065f46;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.event-card .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #10b981;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.event-card .btn:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+
+.more-info {
+  display: inline-block;
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 8px 15px;
+  background-color: #064e3b;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.more-info:hover {
+  background-color: #047857;
+  transform: translateY(-2px);
+}
+
+/* News Content */
+.news-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.news-card {
+  background-color: #d1fae5;
+  border: 2px solid #10b981;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+.news-card h2 {
+  font-size: 1.3rem;
+  color: #064e3b;
+  margin-bottom: 10px;
+}
+
+.news-card p {
+  font-size: 1rem;
+  color: #065f46;
+}
+
+.news-card .date {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #064e3b;
+  font-style: italic;
+}
+
+/* GET IN TOUCH */
+.contact-info {
+  background: #d1fae5;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.contact-info h2 {
+  color: #064e3b;
+  margin-bottom: 30px;
+}
+
+.contact-box {
+  margin-bottom: 20px;
+}
+
+.contact-box h3 {
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.contact-box a {
+  color: #047857;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}

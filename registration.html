@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floral Information Center - Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">🌸 Floral Info Center</div>
+<nav>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<ul id="nav-links">
+<li><a href="index.html">Home</a></li>
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Flowers ▼</a>
+<ul class="dropdown-content">
+<li><a href="flowertypes.html">Flower Types</a></li>
+<li><a href="gardeningtips.html">Gardening Tips</a></li>
+<li><a href="plantcareguides.html">Guides</a></li>
+</ul>
+</li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="events.html">Events</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="registration.html">Registration</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+</nav>
+</header>
+
+ <div id="side-menu">
+        <span class="closebtn" id="close-btn">&times;</span>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="javascript:void(0)" class="mobile-dropdown-btn">Flowers ▼</a>
+                <ul class="mobile-dropdown">
+                   <li><a href="flowertypes.html">Flower Types</a></li>
+                   <li><a href="gardeningtips.html">Gardening Tips</a></li>
+                   <li><a href="plantcareguides.html">Guides</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+
+<main>
+<section class="hero">
+<h1>Register for Workshops & Events</h1>
+<p>Fill out the form below to join our programs.</p>
+</section>
+
+<section class="registration-section">
+  <h2>Registration Form</h2>
+<br>
+
+  <div class="registration-card">
+    <form action="https://formspree.io/f/xqaryqyw" method="POST">
+      <input type="hidden" name="_subject" value="New registration from website">
+      <input type="hidden" name="_next" value="registration.html#sent">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="_replyto" placeholder="Email Address" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+
+     <select name="event" required>
+      <option value="">Select Event</option>
+      <option value="orchid_workshop">Orchid Workshop</option>
+      <option value="flower_photography_contest">Flower Photography Contest</option>
+      <option value="online_flower_arrangement">Online Flower Arrangement Class</option>
+      <option value="garden_tour_nature_walk">Garden Tour / Nature Walk</option>
+     </select>
+
+      <button type="submit">Register Now</button>
+    </form>
+
+    <div id="sent">
+      ✅ Thank you! Your registration has been submitted successfully.
+    </div>
+
+    <p class="note">Your registration will be sent to our email.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Floral Information Center | Recommended browser: Chrome | Recommended Resolution: 1366 × 768 and above | Last update: 9 Jan 2026</p>
+        <div class="social">
+          <a href="https://www.instagram.com/floralinfocentre?igsh=M3dwMXllM2N1ZHU5" target="_blank">
+            <img src="instagram.jpeg" alt="Instagram" title="Follow us on Instagram">
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=61585415202232" target="_blank">
+            <img src="facebook.jpeg" alt="Facebook" title="Follow us on Facebook">
+          </a>
+
+          <a href="https://www.tiktok.com/@gadisbungamy?_r=1&_t=ZS-92Vx0Qc3lqv" target="_blank">
+            <img src="tiktok.jpeg" alt="TikTok" title="Follow us on TikTok">
+          </a>
+        </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
